@@ -1,0 +1,191 @@
+/*
+  DaHorta : Capitulo 05
+  A aparencia da tela, em CSS puro.
+  Paleta inspirada no tema: comida saudavel, verde e fresco.
+  O CSS so cuida do visual: ele nao busca dados nem muda comportamento.
+*/
+
+:root {
+  --folha: #2f8f4e;
+  --folha-escura: #1e6b3a;
+  --fundo: #f6f9f3;
+  --carta: #ffffff;
+  --tinta: #1f2a24;
+  --suave: #5b6b61;
+  --borda: #e2e9dd;
+  --aviso: #b3541e;
+  --raio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--fundo);
+  line-height: 1.5;
+}
+
+/* Cabecalho */
+.topo {
+  background: var(--folha);
+  color: #ffffff;
+  padding: 28px 20px;
+  text-align: center;
+}
+.topo__marca {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.5px;
+}
+.topo__sub {
+  margin: 6px 0 0;
+  opacity: 0.92;
+}
+
+/* Conteudo */
+.conteudo {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 28px 0 14px;
+}
+
+/* Mensagem de estado */
+.status {
+  color: var(--suave);
+  background: #eef3ea;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 12px 14px;
+  margin: 0 0 16px;
+}
+
+/* Grade de cards (responsiva) */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* Card de prato */
+.card {
+  background: var(--carta);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(31, 42, 36, 0.08);
+}
+.card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.card__descricao {
+  margin: 0;
+  color: var(--suave);
+  font-size: 0.92rem;
+}
+.card__preco {
+  font-weight: 700;
+  color: var(--folha-escura);
+  font-size: 1.1rem;
+}
+.card--indisponivel {
+  opacity: 0.6;
+}
+
+/* Selo de disponibilidade */
+.selo {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.selo--ok {
+  background: #e3f3e6;
+  color: var(--folha-escura);
+}
+.selo--off {
+  background: #f6e7dd;
+  color: var(--aviso);
+}
+
+/* Painel do formulario */
+.painel {
+  margin-top: 32px;
+  background: var(--carta);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 8px 20px 22px;
+}
+.form {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.campo--linha {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+input, select {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Foco visivel para teclado */
+input:focus-visible,
+select:focus-visible,
+.botao:focus-visible {
+  outline: 3px solid #bfe3c8;
+  outline-offset: 1px;
+}
+
+/* Botao */
+.botao {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--folha);
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  justify-self: start;
+}
+.botao:hover {
+  background: var(--folha-escura);
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

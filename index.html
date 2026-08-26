@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  DaHorta : Capitulo 05
+  A tela do cliente. Estrutura em HTML puro.
+  O conteudo (os pratos) nao esta aqui: ele e buscado na API pelo app.js.
+  Esta pagina so define a moldura.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DaHorta : Cardapio</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1 class="topo__marca">DaHorta</h1>
+    <p class="topo__sub">Cozinha saudavel, do nosso pote para o seu dia</p>
+  </header>
+
+  <main class="conteudo">
+    <section aria-labelledby="titulo-cardapio">
+      <h2 id="titulo-cardapio">Cardapio</h2>
+
+      <!-- Mensagem de estado: carregando, vazio ou erro. -->
+      <p id="status" class="status" role="status">Carregando o cardapio...</p>
+
+      <!-- Os cards dos pratos sao criados aqui pelo JavaScript. -->
+      <div id="lista" class="grade"></div>
+    </section>
+
+    <section aria-labelledby="titulo-form" class="painel">
+      <h2 id="titulo-form">Adicionar um prato</h2>
+
+      <form id="form-prato" class="form">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required />
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descricao</label>
+          <input id="descricao" name="descricao" type="text" />
+        </div>
+
+        <div class="campo">
+          <label for="preco">Preco (R$)</label>
+          <input id="preco" name="preco" type="number" step="0.01" min="0" required />
+        </div>
+
+        <div class="campo">
+          <label for="categoriaId">Categoria</label>
+          <select id="categoriaId" name="categoriaId">
+            <option value="1">Bowls</option>
+            <option value="2">Sucos</option>
+            <option value="3">Sobremesas</option>
+          </select>
+        </div>
+
+        <div class="campo campo--linha">
+          <input id="disponivel" name="disponivel" type="checkbox" checked />
+          <label for="disponivel">Disponivel</label>
+        </div>
+
+        <button type="submit" class="botao">Adicionar prato</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
